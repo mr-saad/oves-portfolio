@@ -1,20 +1,70 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Swiper, SwiperSlide } from "swiper/react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import "swiper/css"
 
-import projects from "../lib/projects"
+import defaultProjects from "../lib/projects"
 import pageAnimation from "../lib/pageAnimation"
+import { client, urlFor } from "../lib/sanity"
 
 /**
  * Projects Component
- * Interactive swipeable portfolio showcase with Framer Motion animated
- * rolling page counter pagination.
+ * Interactive swipeable portfolio showcase with Sanity CMS integration
+ * and graceful fallback to static project list.
  */
 export default function Projects() {
   const swiper = useRef(null)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [projectsList, setProjectsList] = useState(defaultProjects)
+
+  useEffect(() => {
+    if (!client) return
+
+    let isMounted = true
+
+    client
+      .fetch(
+        `*[_type == "project"] | order(order asc, _createdAt desc) {
+          title,
+          desc,
+          url,
+          image,
+          img
+        }`
+      )
+      .then((data) => {
+        if (!isMounted || !Array.isArray(data) || data.length === 0) return
+
+        const formatted = data.map((item) => {
+          let resolvedImage = "/images/aroramudart.png"
+          if (item.image) {
+            resolvedImage = urlFor(item.image)?.auto("format")?.width(800)?.url() || resolvedImage
+          } else if (item.img) {
+            resolvedImage = item.img.startsWith("http") ? item.img : `/images/${item.img}`
+          }
+
+          return {
+            title: item.title || "Untitled Project",
+            desc: item.desc || "",
+            url: item.url || "#",
+            img: resolvedImage,
+          }
+        })
+
+        setProjectsList(formatted)
+        setActiveIndex(0)
+      })
+      .catch((err) => {
+        console.warn("Could not fetch projects from Sanity, using default fallback:", err)
+      })
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
+  const currentCount = projectsList.length
 
   return (
     <motion.div
@@ -37,58 +87,61 @@ export default function Projects() {
           speed={500}
           className="rounded-lg w-full"
         >
-          {projects.map(({ img, title, desc, url }) => (
-            <SwiperSlide
-              key={title}
-              className="p-1.5 flex! justify-center cursor-grab active:cursor-grabbing"
-            >
-              <div className="w-full">
-                {/* Project Mockup / Screenshot */}
-                <div className="overflow-hidden rounded-lg border border-white/10 shadow-2xl bg-zinc-900/40">
-                  <img
-                    src={`/images/${img}`}
-                    className="w-full aspect-square object-cover"
-                    alt={`Oves Arora Portfolio - ${title} Project`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+          {projectsList.map(({ img, title, desc, url }) => {
+            const imageSrc = img.startsWith("http") || img.startsWith("/") ? img : `/images/${img}`
+            return (
+              <SwiperSlide
+                key={title}
+                className="p-1.5 flex! justify-center cursor-grab active:cursor-grabbing"
+              >
+                <div className="w-full">
+                  {/* Project Mockup / Screenshot */}
+                  <div className="overflow-hidden rounded-lg border border-white/10 shadow-2xl bg-zinc-900/40">
+                    <img
+                      src={imageSrc}
+                      className="w-full aspect-square object-cover"
+                      alt={`Oves Arora Portfolio - ${title} Project`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
 
-                {/* Project Details */}
-                <h2 className="text-lg highlight mt-3.5 leading-tight font-medium">
-                  {title}
-                </h2>
-                <p className="mb-4 mt-1.5 text-sm text-zinc-400 font-light leading-snug">
-                  {desc}
-                </p>
+                  {/* Project Details */}
+                  <h2 className="text-lg highlight mt-3.5 leading-tight font-medium">
+                    {title}
+                  </h2>
+                  <p className="mb-4 mt-1.5 text-sm text-zinc-400 font-light leading-snug">
+                    {desc}
+                  </p>
 
-                {/* Checkout Link CTA */}
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn group !py-2.5 !px-4 !text-sm !gap-2.5"
-                >
-                  <span className="relative z-10">Checkout!</span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="relative z-10 transition-transform duration-600 group-hover:translate-x-1 group-focus-visible:translate-x-1"
+                  {/* Checkout Link CTA */}
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn group !py-2.5 !px-4 !text-sm !gap-2.5"
                   >
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </a>
-              </div>
-            </SwiperSlide>
-          ))}
+                    <span className="relative z-10">Checkout!</span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="relative z-10 transition-transform duration-600 group-hover:translate-x-1 group-focus-visible:translate-x-1"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </a>
+                </div>
+              </SwiperSlide>
+            )
+          })}
         </Swiper>
       </div>
 
@@ -127,7 +180,7 @@ export default function Projects() {
             </AnimatePresence>
           </div>
           <span className="mx-1 text-zinc-500 font-light">/</span>
-          <span className="text-zinc-500 font-light">{projects.length}</span>
+          <span className="text-zinc-500 font-light">{currentCount}</span>
         </div>
 
         {/* Next Button */}
@@ -136,9 +189,9 @@ export default function Projects() {
             type="button"
             aria-label="Next Project"
             onClick={() => swiper.current?.slideNext()}
-            disabled={activeIndex === projects.length - 1}
-            whileHover={activeIndex < projects.length - 1 ? { x: 2 } : {}}
-            whileTap={activeIndex < projects.length - 1 ? { scale: 0.95 } : {}}
+            disabled={activeIndex >= currentCount - 1}
+            whileHover={activeIndex < currentCount - 1 ? { x: 2 } : {}}
+            whileTap={activeIndex < currentCount - 1 ? { scale: 0.95 } : {}}
             className="flex items-center gap-1.5 text-sm font-light transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-30 text-zinc-400 hover:text-white"
           >
             <span>Next</span>
