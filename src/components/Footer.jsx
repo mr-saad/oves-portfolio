@@ -50,19 +50,19 @@ export default function Footer() {
           <button
             type="button"
             aria-label="Subscribe"
-            className="cursor-pointer group"
+            className="relative isolate overflow-hidden shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[#F0EFE0] text-black outline-1 outline-[#F0EFE0] cursor-pointer group transition-all duration-500 hover:text-[#F0EFE0] focus-visible:text-[#F0EFE0] active:scale-95 before:content-[''] before:absolute before:inset-0 before:rounded-full before:-z-10 before:bg-[#0a0a0a] before:-translate-x-full before:transition-transform before:duration-500 before:ease-[cubic-bezier(0.25,1,0.5,1)] hover:before:translate-x-0 focus-visible:before:translate-x-0"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
+              width="16"
+              height="16"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="black"
+              stroke="currentColor"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="rounded-full bg-[#F5B027] p-1 scale-120 outline-1 outline-[#F5B027] transition-all duration-700 hover:bg-transparent hover:stroke-[#F5B027] group-focus:bg-transparent group-focus:stroke-[#F5B027]"
+              className="transition-transform duration-500 ease-out group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5"
             >
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
@@ -79,8 +79,8 @@ export default function Footer() {
                 <Link
                   to={link.route}
                   onClick={() => smoothScrollToTop(900)}
-                  className={`transition hover:text-[#F5B027]! highlight text-xl ${
-                    pathname === link.route ? "text-[#F5B027]!" : ""
+                  className={`transition hover:text-[#F0EFE0]! highlight text-xl ${
+                    pathname === link.route ? "text-[#F0EFE0]!" : ""
                   }`}
                 >
                   {link.title}

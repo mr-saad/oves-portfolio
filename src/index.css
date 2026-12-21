@@ -68,12 +68,12 @@
 }
 
 ::selection {
-  background-color: #F5B027;
+  background-color: #F0EFE0;
   color: #000000;
 }
 
 ::-moz-selection {
-  background-color: #F5B027;
+  background-color: #F0EFE0;
   color: #000000;
 }
 
@@ -142,9 +142,9 @@ body {
   font-size: 15px;
   cursor: pointer;
   border-radius: 9999px;
-  background-color: #F5B027;
-  color: #000;
-  outline: 2px solid #F5B027;
+  background-color: #F0EFE0;
+  color: #000000;
+  outline: 2px solid #F0EFE0;
   transition: color 0.6s ease, outline-color 0.6s ease;
 }
 
@@ -175,10 +175,10 @@ body {
 .fill-text-anim {
   background: linear-gradient(
     to right,
-    #F5B027 0%,
-    #F5B027 50%,
-    #ffffff 50.2%,
-    #ffffff 100%
+    #ffffff 0%,
+    #ffffff 50%,
+    #5e5e5e 50.2%,
+    #5e5e5e 100%
   );
   background-size: 200% 100%;
   background-position: 100% 0;
