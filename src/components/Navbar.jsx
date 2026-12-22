@@ -41,7 +41,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-30 w-full border-b border-white/5 bg-black">
-      <nav className="flex justify-between items-center py-7 px-6 sm:px-8 md:px-12 lg:px-16 w-full tracking-tight">
+      <nav className="flex justify-between items-center py-7 px-6 sm:px-8 md:px-12 lg:px-16 mx-4 sm:mx-8 md:mx-12 lg:mx-20 tracking-tight">
         {/* Brand Logo - Navigates Home & Scrolls to Top */}
         <h1 className="highlight text-3xl md:text-4xl relative z-30">
           <Link

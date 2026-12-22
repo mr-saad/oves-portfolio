@@ -69,7 +69,7 @@ function App() {
       <Navbar />
 
       {/* Main Content Area with Route Transitions */}
-      <main className="max-w-5xl mx-auto px-6 sm:px-8 md:px-16 lg:px-24 mt-2 sm:mt-3 md:mt-4 pb-6 min-h-[80vh]">
+      <main className="max-w-5xl mx-auto px-6 sm:px-8 md:px-16 lg:px-24 mt-8 sm:mt-10 md:mt-14 pb-6 min-h-[80vh]">
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" index element={<Home />} />

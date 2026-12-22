@@ -400,7 +400,7 @@ export default function Home() {
           }}
           className="w-fit mt-6 sm:mt-8 pl-5 sm:pl-6"
         >
-          <a download href="/OvesAroraResume.docx" className="btn group">
+          <a download="OvesAroraResume.pdf" href="/OvesAroraResume.pdf" className="btn group">
             <span className="relative z-10">Download Resume</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
